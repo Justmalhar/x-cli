@@ -30,6 +30,28 @@ Read `references/api-notes.md` when you need auth caveats or docs pointers.
 3. Use `raw` only for documented endpoints that are not yet wrapped.
 4. If X returns `401`, `403`, or product-limit errors, report that cleanly instead of guessing.
 
+## Source packet workflow
+
+If the user provides reviewed public X/Twitter source packets, do not load
+credentials just to re-fetch the same content. OpenClaw users may prepare these
+packets with `@xquik/tweetclaw`.
+
+Expected packet fields:
+
+- `source_url`: original public post URL
+- `author`: public handle or display name
+- `captured_at`: collection or review time
+- `text`: post or thread text
+- `public_metrics`: reviewed public counts when relevant
+- `notes`: why the source matters
+
+Use packets this way:
+
+1. Summarize packet provenance and any missing fields.
+2. Run `x-agent-cli` only for explicit gaps, verification, or approved actions.
+3. Keep packet evidence separate from fresh CLI JSON.
+4. Never ask for API keys, tokens, or config files when packet text is enough.
+
 ## Common commands
 
 ```bash

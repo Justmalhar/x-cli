@@ -34,3 +34,12 @@ Particularly relevant pages:
 ## Practical caveat
 
 The X docs show many v2 endpoints supporting OAuth 1.0a user context, including timeline and recent search. In real usage, some apps/accounts still return endpoint-level `401 Unauthorized` despite valid credentials. Surface that honestly.
+
+## When not to call the API
+
+If a task only needs reviewed public post text and public counts, a source
+packet may be safer than a fresh authenticated API call. `@xquik/tweetclaw`
+packets can provide public X/Twitter captures for OpenClaw workflows.
+
+Do not mix packet data with live CLI results without labeling the source of
+each field.
