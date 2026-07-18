@@ -90,6 +90,30 @@ x-agent-cli thread $'One\n---\nTwo\n---\nThree' --dry-run
 x-agent-cli raw GET /2/users/me
 ```
 
+## Reviewed source packets
+
+Use the CLI when an agent needs live X API operations or a specific endpoint.
+If the workflow already has reviewed public post batches, pass them as source
+packets instead of asking the agent to load X credentials.
+
+OpenClaw users can prepare these packets with
+[`@xquik/tweetclaw`](https://github.com/Xquik-dev/tweetclaw) when they need
+public X/Twitter post text and reviewed public metrics as input for downstream
+analysis. See the [Xquik X data source](https://github.com/Xquik-dev/x-twitter-scraper).
+
+Recommended fields:
+
+- `source_url`: original public post URL
+- `author`: public handle or display name
+- `captured_at`: collection or review time
+- `text`: post or thread text
+- `public_metrics`: reviewed public counts when relevant
+- `notes`: why the post belongs in the batch
+
+Keep packet context separate from CLI output. Use `x-agent-cli` to re-check a
+specific URL, fill data gaps, or perform an approved write action with
+`--dry-run` first.
+
 ## Notes on auth reality
 
 X API auth is a bit of a circus.
@@ -103,3 +127,5 @@ This repo also includes an OpenClaw skill under `skills/x-cli/` so agents can di
 ## License
 
 MIT
+
+Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.

@@ -59,8 +59,20 @@ def oauth1_header(method, url, cfg, extra_params=None):
     return 'OAuth ' + ', '.join(f'{pct(k)}="{pct(v)}"' for k, v in sorted(oauth_params.items()))
 
 
+def resolve_request_url(path, api_base=API_BASE):
+    base = urllib.parse.urlparse(api_base)
+    requested = urllib.parse.urlparse(path)
+    if requested.scheme:
+        if (requested.scheme, requested.netloc) != (base.scheme, base.netloc):
+            raise ValueError('Absolute request URL must use the configured API origin.')
+        return path
+    if not path.startswith('/'):
+        raise ValueError('Request path must start with "/".')
+    return api_base.rstrip('/') + path
+
+
 def request(method, path, cfg, payload=None, query=None, api_base=API_BASE):
-    url = path if path.startswith('http://') or path.startswith('https://') else api_base + path
+    url = resolve_request_url(path, api_base)
     if query:
         url += '?' + urllib.parse.urlencode(query, doseq=True)
     headers = {'Authorization': oauth1_header(method, url, cfg, extra_params=query or {})}
@@ -168,7 +180,6 @@ def cmd_bookmarks(args):
 
 
 def cmd_post(args):
-    cfg, _ = load_config(args.config)
     payload = {'text': args.text}
     if args.reply_to:
         payload['reply'] = {'in_reply_to_tweet_id': args.reply_to}
@@ -177,18 +188,19 @@ def cmd_post(args):
     if args.dry_run:
         emit({'status': 'dry_run', 'payload': payload})
         return
+    cfg, _ = load_config(args.config)
     status, data = request('POST', '/2/tweets', cfg, payload=payload)
     emit({'status_code': status, 'data': data})
 
 
 def cmd_thread(args):
-    cfg, _ = load_config(args.config)
     posts = split_thread_text(args.text)
     if not posts:
         raise SystemExit('Thread is empty.')
     if args.dry_run:
         emit({'status': 'dry_run', 'count': len(posts), 'posts': posts})
         return
+    cfg, _ = load_config(args.config)
     reply_to = args.reply_to
     results = []
     for post in posts:
@@ -204,10 +216,10 @@ def cmd_thread(args):
 
 
 def cmd_delete(args):
-    cfg, _ = load_config(args.config)
     if args.dry_run:
         emit({'status': 'dry_run', 'tweet_id': args.tweet_id})
         return
+    cfg, _ = load_config(args.config)
     status, data = request('DELETE', f'/2/tweets/{args.tweet_id}', cfg)
     emit({'status_code': status, 'data': data})
 
