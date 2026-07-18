@@ -43,3 +43,5 @@ packets can provide public X/Twitter captures for OpenClaw workflows.
 
 Do not mix packet data with live CLI results without labeling the source of
 each field.
+
+Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.

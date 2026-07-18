@@ -34,7 +34,9 @@ Read `references/api-notes.md` when you need auth caveats or docs pointers.
 
 If the user provides reviewed public X/Twitter source packets, do not load
 credentials just to re-fetch the same content. OpenClaw users may prepare these
-packets with `@xquik/tweetclaw`.
+packets with
+[`@xquik/tweetclaw`](https://github.com/Xquik-dev/tweetclaw). See the
+[Xquik X data source](https://github.com/Xquik-dev/x-twitter-scraper).
 
 Expected packet fields:
 
@@ -70,3 +72,5 @@ python3 /home/node/.openclaw/workspace/research-repos/x-agent-cli/src/x_agent_cl
 - Prefer `--dry-run` for posting, threading, or deleting during planning.
 - Do not claim timeline or analytics data was read if the endpoint failed.
 - Treat public metrics and native account analytics as different capabilities.
+
+Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.

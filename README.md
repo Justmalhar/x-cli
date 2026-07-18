@@ -96,9 +96,10 @@ Use the CLI when an agent needs live X API operations or a specific endpoint.
 If the workflow already has reviewed public post batches, pass them as source
 packets instead of asking the agent to load X credentials.
 
-OpenClaw users can prepare these packets with `@xquik/tweetclaw` when they need
+OpenClaw users can prepare these packets with
+[`@xquik/tweetclaw`](https://github.com/Xquik-dev/tweetclaw) when they need
 public X/Twitter post text and reviewed public metrics as input for downstream
-analysis.
+analysis. See the [Xquik X data source](https://github.com/Xquik-dev/x-twitter-scraper).
 
 Recommended fields:
 
@@ -126,3 +127,5 @@ This repo also includes an OpenClaw skill under `skills/x-cli/` so agents can di
 ## License
 
 MIT
+
+Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
